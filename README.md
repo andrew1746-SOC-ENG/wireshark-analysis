@@ -74,7 +74,7 @@ A major point of connection failure occurs when external servers attempt incomin
 Audit Local and Network Firewalls: Check configuration policies on host-based firewalls and router settings. Stateful inspection rules or aggressive security settings might be misidentifying traffic from secure CDN infrastructures (like Apple or Google networks) as un-tracked inbound connections and dropping the association.
 Enable Consistent NAT Tracking for QUIC: Ensure the hotspot router is configured with Symmetric NAT or has a sufficiently long timeout window for UDP/QUIC states. Because QUIC functions entirely via UDP, brief drop-offs in communication can cause intermediate network devices to purge connection mapping tables, resulting in later handshake packets bouncing back with an ICMP Port Unreachable error.
 
-3. Maintain Gateway Redundancy Integrity (VRRP)
+b. Maintain Gateway Redundancy Integrity (VRRP)
 The capture confirms that the local gateway environment safely coordinates failovers using the Virtual Router Redundancy Protocol (VRRP) , handling client discovery perfectly via local virtual MAC architecture (00:00:5e:00:01:30) .
 Monitor Master/Backup VRRP Flapping: To ensure the network doesn't drop packets during unexpected routing transitions, track the VRRP router cluster health log. Set conservative advertisement timers to protect clients from experiencing packet loss if a temporary drop in wireless signal quality mimics a gateway breakdown.
 Based on a deep security inspection of the network log file (wificapture.txt), there are no active Indicators of Compromise (IOCs) or signs of malicious activity. The anomalies identified in the packet trace are characteristic of standard network behaviors, benign infrastructure processes, or routine transient wireless connection issues.
@@ -85,13 +85,13 @@ Malicious traffic typically reaches out to known Command and Control (C2) server
 23.221.252.29: Akamai Technologies Content Delivery Network (CDN), used globally by thousands of mainstream companies to host safe, legitimate web assets.
 17.253.21.147, 17.253.20.49, & 17.248.228.27: Apple Infrastructure (used for standard iOS/macOS push notifications, iCloud synchronization, or device telemetry).
 
-2. The ICMP "Port Unreachable" Behavior (Benign Firewalls/Service Drops)
+c. The ICMP "Port Unreachable" Behavior (Benign Firewalls/Service Drops)
 While ICMP Destination Unreachable (Port Unreachable) messages can sometimes indicate a scanner probing ports, in this context, it represents a routine application-level mismatch:
 An external Apple endpoint attempted to send a QUIC packet back to the local client host on a high ephemeral UDP port.
 Because UDP is connectionless, if the local application closed or the state table entry expired, the host OS returns an ICMP port unreachable message.
 This is completely normal behavior for mobile or wireless devices shifting states and does not map to a scanning or data exfiltration IOC.
 
-3. "Bad TCP" Warnings (Physical Layer Artifacts)
+d. "Bad TCP" Warnings (Physical Layer Artifacts)
 Wireshark flags like [TCP ACKed unseen segment] or [TCP Retransmission] are purely indicators of wireless layer unreliability (such as temporary packet drops, Wi-Fi interference, or the packet capture interface failing to keep up with the physical network adapter). They are network performance issues rather than a protocol manipulation or spoofing attack.
 Summary
 Malicious Domains/IPs: None detected.
